@@ -1,4 +1,4 @@
-package migratedemo
+package main
 
 import (
 	"fmt"
