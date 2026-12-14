@@ -5,11 +5,11 @@ import (
 	"log"
 	"os"
 
-	"github.com/jimroxodezi/dbprac/internal/migrations"
+	"github.com/jimroxodezi/dbprac/internal/db"
 )
 
 func main() {
-	if err := migrations.Run(os.Getenv("DATABASE_URL")); err != nil {
+	if err := db.Run(os.Getenv("DATABASE_URL")); err != nil {
 		log.Fatal(err)
 	}
 
