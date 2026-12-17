@@ -7,7 +7,9 @@ import (
 	"log"
 	"os"
 
+	// "github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
+	// "github.com/jackc/pgx/v5/pgconn"
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
@@ -16,7 +18,6 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-
 	defer db.Close()
 
 	var n int32

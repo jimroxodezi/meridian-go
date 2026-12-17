@@ -9,15 +9,15 @@ import (
 )
 
 func Run(dbURL string) error {
-	m,err := migrate.New("file://db/migrations", dbURL)
+	m, err := migrate.New("file://internal/db/migrations", dbURL)
 	if err != nil {
-		return  err
+		return err
 	}
 
 	defer m.Close()
 
 	if err := m.Up(); err != nil && !errors.Is(err, migrate.ErrNoChange) {
-		return  err
+		return err
 	}
 
 	return nil
