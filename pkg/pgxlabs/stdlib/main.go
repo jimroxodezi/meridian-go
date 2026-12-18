@@ -41,7 +41,7 @@ func main() {
 
 	_, err = db.ExecContext(context.Background(),
 		`INSERT INTO tt (data) VALUES ($1)`,
-		[]int32{1,2,4})
+		[]int32{1, 2, 4})
 	if err != nil {
 		log.Fatal(err)
 	}

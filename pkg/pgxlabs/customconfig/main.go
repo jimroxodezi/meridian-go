@@ -9,7 +9,6 @@ import (
 	"github.com/jackc/pgx/v5/stdlib"
 )
 
-
 func main() {
 	config, err := pgx.ParseConfig(os.Getenv("DATABASE_URL"))
 	if err != nil {
@@ -19,7 +18,7 @@ func main() {
 		log.Printf("PID: %d: Message: %s", pc.PID(), n.Message)
 	}
 	db := stdlib.OpenDB(*config)
-	_, err = db.Exec(`DROP TABLE foo`)
+	_, err = db.Exec(`DROP TABLE IF EXISTS foo`)
 	if err != nil {
 		log.Fatal(err)
 	}

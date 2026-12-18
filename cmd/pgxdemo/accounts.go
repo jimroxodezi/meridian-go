@@ -24,7 +24,7 @@ func CreateAccount(ctx context.Context, pool *pgxpool.Pool, email string, cents 
 		`INSERT INTO accounts (email, balance_cents) VALUES ($1, $2) RETURNING id`,
 		email, cents).Scan(&id)
 	if err != nil {
-		return  0, fmt.Errorf("create account: %v", err)
+		return 0, fmt.Errorf("create account: %v", err)
 	}
 	return id, nil
 }
@@ -35,7 +35,7 @@ func GetAccount(ctx context.Context, pool *pgxpool.Pool, id int64) (Account, err
 		WHERE id = $1`, id)
 	account, err := pgx.CollectOneRow(rows, pgx.RowToStructByName[Account])
 	if errors.Is(err, pgx.ErrNoRows) {
-		return  Account{}, fmt.Errorf("Account %d not found: %w", id, err)
+		return Account{}, fmt.Errorf("Account %d not found: %w", id, err)
 	}
 
 	return account, nil
@@ -50,5 +50,5 @@ func ListAccounts(ctx context.Context, pool *pgxpool.Pool) ([]Account, error) {
 
 func RenameAccount(ctx context.Context, pool *pgxpool.Pool, id int64, name string) (int64, error) {
 	tag, err := pool.Exec(ctx, `UPDATE accounts SET name = $1 WHERE id = $2`, name, id)
-	return  tag.RowsAffected(), err
+	return tag.RowsAffected(), err
 }
